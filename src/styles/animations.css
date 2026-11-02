@@ -1,0 +1,38 @@
+/* Keyframes + transition utilities. All motion is disabled under prefers-reduced-motion.
+   Utilities: .anim-fade-up .anim-scale-in .anim-fade .anim-pulse .anim-spin .t-fast .t-base .t-slow .hover-lift
+   Loader: .plane-loader > .plane-loader__track + .plane-loader__plane (place an <svg> plane inside) */
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scale-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slide-in-toast { from { opacity: 0; transform: translateX(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes bg-drift { 0% { background-position: 0% 0%; } 50% { background-position: 8% 6%; } 100% { background-position: 0% 0%; } }
+@keyframes plane-fly {
+  0%   { transform: translate(-10%, 60%) rotate(-12deg); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(450%, -40%) rotate(8deg); }
+  85%  { opacity: 1; }
+  100% { transform: translate(900%, 40%) rotate(-6deg); opacity: 0; }
+}
+.anim-fade-up { animation: fade-up var(--dur-slow) var(--ease-out) both; }
+.anim-fade { animation: fade-in var(--dur-base) var(--ease-out) both; }
+.anim-scale-in { animation: scale-in var(--dur-base) var(--ease-out) both; }
+.anim-pulse { animation: pulse 1.6s var(--ease-in-out) infinite; }
+.anim-spin { animation: spin .8s linear infinite; }
+.t-fast { transition: all var(--dur-fast) var(--ease-out); }
+.t-base { transition: all var(--dur-base) var(--ease-out); }
+.t-slow { transition: all var(--dur-slow) var(--ease-out); }
+.hover-lift { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+.hover-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.plane-loader { position: relative; width: 160px; height: 48px; overflow: hidden; color: var(--primary); }
+.plane-loader__track { position: absolute; left: 0; right: 0; top: 60%; border-top: 2px dashed var(--border-subtle); }
+.plane-loader__plane { position: absolute; left: 0; top: 0; width: 24px; height: 24px; animation: plane-fly 2.2s var(--ease-in-out) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .spinner, .anim-spin { animation: spin 1.6s linear infinite !important; } /* keep a minimal busy indicator */
+  .skeleton { animation: none !important; }
+  .plane-loader__plane { animation: none !important; left: 50%; opacity: 1; }
+}

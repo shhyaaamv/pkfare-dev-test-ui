@@ -1,0 +1,47 @@
+/* Order page: contact + passenger forms inside the priced-offer card (layout classes come from pricing.module.css) */
+.block{display:flex;flex-direction:column;gap:var(--space-3)}
+.blockHead{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.blockTitle{margin:0;font-size:var(--fs-md);font-weight:var(--fw-bold)}
+.section{border-top:1px solid var(--border-subtle);padding-top:var(--space-3)}
+
+/* Passenger ID cards: header band (PTC icon, code, name as sent, number), Personal | Travel document (darker) columns */
+.paxList{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.paxCard{--pax-tone:var(--primary);position:relative;display:flex;flex-direction:column;border:1px solid #FFFFFF15;border-radius:var(--radius-lg);overflow:hidden;container-type:inline-size;background:var(--surface-glass-tinted);box-shadow:var(--shadow-md)}
+.paxCHD{--pax-tone:var(--accent)}
+.paxINF{--pax-tone:color-mix(in srgb,var(--primary) 55%,var(--text-muted))}
+.paxCard.paxBad{border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+.paxHead{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--pax-tone) 6%,transparent) 0 2px,transparent 2px 9px),color-mix(in srgb,var(--pax-tone) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--pax-tone) 25%,transparent)}
+.paxIcon{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--pax-tone);color:var(--primary-contrast);flex:none}
+.paxPtc{flex:none;font-family:var(--font-mono);font-weight:var(--fw-bold);font-size:var(--fs-sm);letter-spacing:.08em;color:var(--pax-tone)}
+.paxKind{flex:none;white-space:nowrap;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.paxNo{flex:none;margin-left:var(--space-3);font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:var(--fw-bold);letter-spacing:.06em;color:var(--text-muted)}
+/* Two rows per section: Last + First | Doc type + Doc number, then Gender + Birthday + Nationality | Doc expiry + Issue country.
+   Wide card (container query): sections side by side; narrow card: sections stacked. */
+.paxBody{display:grid;grid-template-columns:minmax(0,1fr)}
+.paxCol{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--space-3) var(--space-4)}
+.paxCol+.paxCol{border-top:1px dashed var(--border-subtle);background:color-mix(in srgb,#000 16%,transparent)}
+.paxColTitle{font-size:var(--fs-xs);font-weight:var(--fw-medium);text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.paxFields{display:grid;gap:var(--space-2) var(--space-3);align-items:start}
+.paxPersonal{grid-template-columns:repeat(6,minmax(0,1fr))}
+.paxPersonal>:nth-child(-n+2){grid-column:span 3}
+.paxPersonal>:nth-child(n+3){grid-column:span 2}
+.paxDoc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paxFields>label{min-width:0}
+.paxFields>label>:first-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paxFields input,.paxFields select{width:100%;min-width:0}
+@container (min-width:48rem){
+  .paxBody{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .paxCol+.paxCol{border-top:0;border-left:1px dashed var(--border-subtle)}
+}
+.paxMrz{margin-left:auto;min-width:0;font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Order result */
+.pnrCard{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center;padding:var(--space-4) var(--space-5)}
+.pnrItem{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.pnrKey{font-size:var(--fs-xs);font-weight:var(--fw-medium);text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.pnrVal{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--fs-lg);font-weight:var(--fw-bold);color:var(--text)}
+.pnr{font-size:var(--fs-2xl);letter-spacing:.12em;color:var(--primary)}
+.paxTable{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.paxTable th{text-align:left;font-size:var(--fs-xs);font-weight:var(--fw-medium);text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-subtle)}
+.paxTable td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+.tableWrap{overflow-x:auto}
